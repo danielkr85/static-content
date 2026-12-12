@@ -1,10 +1,22 @@
 {
-  "title": "Workshop Notes",
+  "title": "Wafer Café Recipes",
   "tagline": "Build plans, guides and write-ups",
-  "baseUrl": "",
+  "baseUrl": "https://recipes.wafercafe.com",
   "categories": {
-    "build-plans": { "label": "Build plans", "icon": "📐", "order": 1 },
-    "guides": { "label": "Guides", "icon": "🧭", "order": 2 },
-    "blog": { "label": "Blog", "icon": "✍️", "order": 3 }
+    "build-plans": {
+      "label": "Build plans",
+      "icon": "📐",
+      "order": 1
+    },
+    "guides": {
+      "label": "Guides",
+      "icon": "🧭",
+      "order": 2
+    },
+    "blog": {
+      "label": "Blog",
+      "icon": "✍️",
+      "order": 3
+    }
   }
 }

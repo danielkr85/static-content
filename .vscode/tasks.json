@@ -1,0 +1,113 @@
+{
+  // Run with Ctrl+Shift+P → "Tasks: Run Task", or Ctrl+Shift+B for the build. See README "VS Code tasks".
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Library: Add HTML document",
+      "detail": "Copy an HTML file from anywhere into content/<category>/ and fill in its tags, description and date",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "scripts/add.mjs",
+        "${input:sourcePath}",
+        "${input:category}",
+        "--tags", "${input:tags}",
+        "--description", "${input:description}",
+        "--slug", "${input:slug}",
+        "--force", "${input:replace}"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Library: Add the open file",
+      "detail": "Same, for the HTML file open in the editor",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "scripts/add.mjs",
+        "${file}",
+        "${input:category}",
+        "--tags", "${input:tags}",
+        "--description", "${input:description}",
+        "--slug", "${input:slug}",
+        "--force", "${input:replace}"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Library: Preview",
+      "detail": "Local preview at http://localhost:4321, rebuilds and reloads on every change",
+      "type": "process",
+      "command": "node",
+      "args": ["scripts/dev.mjs"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": {
+        "owner": "library",
+        "fileLocation": ["relative", "${workspaceFolder}/content"],
+        "severity": "warning",
+        "pattern": { "regexp": "^\\s*warn\\s+(.+?):\\s+(.*)$", "file": 1, "message": 2 },
+        "background": { "beginsPattern": "^\\s*warn\\s|^Built ", "endsPattern": "^Built |^Preview: " }
+      }
+    },
+    {
+      "label": "Library: Build",
+      "detail": "Build dist/ once and list missing metadata in the Problems panel",
+      "type": "process",
+      "command": "node",
+      "args": ["scripts/build.mjs"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": {
+        "owner": "library",
+        "fileLocation": ["relative", "${workspaceFolder}/content"],
+        "severity": "warning",
+        "pattern": { "regexp": "^\\s*warn\\s+(.+?):\\s+(.*)$", "file": 1, "message": 2 }
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "sourcePath",
+      "type": "promptString",
+      "description": "HTML file to add (full path; a pasted \"quoted path\" or file:/// link works too)"
+    },
+    {
+      "id": "category",
+      "type": "pickString",
+      "description": "Category (folder). For a new one, add it here and in site.config.json.",
+      "options": ["build-plans", "guides", "blog"],
+      "default": "guides"
+    },
+    {
+      "id": "tags",
+      "type": "promptString",
+      "description": "Tags, comma separated (blank keeps the file's own). Example: woodworking, furniture"
+    },
+    {
+      "id": "description",
+      "type": "promptString",
+      "description": "One or two sentences for the card (blank keeps the file's own)"
+    },
+    {
+      "id": "slug",
+      "type": "promptString",
+      "description": "Name in the URL, e.g. corner-desk (blank uses the file name)"
+    },
+    {
+      "id": "replace",
+      "type": "pickString",
+      "description": "If a document with that name already exists",
+      "options": [
+        { "label": "Stop, don't overwrite", "value": "no" },
+        { "label": "Replace it", "value": "yes" }
+      ],
+      "default": "no"
+    }
+  ]
+}
