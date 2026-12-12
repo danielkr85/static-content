@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corner Desk Build</title>
+<meta name="description" content="Step-by-step plans for a trapezoid corner desk that fits around a wall chase: laminated plywood top, wall cleats and two legs, sized for a sit/stand converter. Includes drawings, a cut list, sheet layout and a height calculator.">
+<meta name="tags" content="woodworking, furniture, desk, plywood">
+<meta name="date" content="2026-11-22">
+<meta name="claude:search" content="A step-by-step build guide for a trapezoid corner desk that fits around a wall chase, with a laminated plywood top, wall cleats and two legs, sized for a sit/stand converter. It has plan and front-view drawings, a shopping list, cut list, plywood sheet layout, a height calculator and checkable build steps. A woodworking plan for a DIY corner computer desk.">
+<style>
+:root{
+  --bg:#f7f3ec; --panel:#fffdf9; --ink:#2a2420; --muted:#6f655c; --line:#ddd3c4;
+  --accent:#b5651d; --accent-soft:#f3e2cf; --ok:#3f7d4e; --warn:#a33b2b; --warn-soft:#f8e1dc;
+  --tip-soft:#e4efe3; --wall:#8a8178; --wallfill:#e9e2d6; --chase:#cfc6b8;
+  --top:#e9c897; --top-stroke:#9a6a2e; --edge:#b07a3c; --frame:#7d8fa3; --frame-fill:#d5dde6;
+  --zone:#d9ead3; --zone-stroke:#5d8a55; --conv:#4a4440; --conv-ink:#fffdf9; --mon:#3b5ba5; --cut:#c0392b;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1c1916; --panel:#26221e; --ink:#efe8de; --muted:#b0a59a; --line:#3d3731;
+    --accent:#e39a54; --accent-soft:#3d2c1c; --ok:#7cc08d; --warn:#ef8a78; --warn-soft:#3e2420;
+    --tip-soft:#22321f; --wall:#a39a90; --wallfill:#2e2924; --chase:#4a433c;
+    --top:#7a5a33; --top-stroke:#d7a46a; --edge:#a8743c; --frame:#9fb3c8; --frame-fill:#34404d;
+    --zone:#2d4128; --zone-stroke:#8cc083; --conv:#d8d0c5; --conv-ink:#1c1916; --mon:#8aa6ea; --cut:#ff7b6b;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#1c1916; --panel:#26221e; --ink:#efe8de; --muted:#b0a59a; --line:#3d3731;
+    --accent:#e39a54; --accent-soft:#3d2c1c; --ok:#7cc08d; --warn:#ef8a78; --warn-soft:#3e2420;
+    --tip-soft:#22321f; --wall:#a39a90; --wallfill:#2e2924; --chase:#4a433c;
+    --top:#7a5a33; --top-stroke:#d7a46a; --edge:#a8743c; --frame:#9fb3c8; --frame-fill:#34404d;
+    --zone:#2d4128; --zone-stroke:#8cc083; --conv:#d8d0c5; --conv-ink:#1c1916; --mon:#8aa6ea; --cut:#ff7b6b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header.top{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1000px;margin:0 auto;padding:10px 16px 0}
+.hrow{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;letter-spacing:.2px}
+.brand small{font-weight:500;color:var(--muted);margin-left:6px}
+.prog{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.bar{width:140px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 0;scrollbar-width:thin}
+nav.tabs a{white-space:nowrap;color:var(--muted);text-decoration:none;font-size:14px;padding:5px 10px;border-radius:8px}
+nav.tabs a:hover{background:var(--accent-soft);color:var(--ink)}
+main{max-width:1000px;margin:0 auto;padding:16px}
+section{margin:28px 0 44px}
+h1{font-size:30px;line-height:1.2;margin:8px 0 6px}
+h2{font-size:23px;margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid var(--accent)}
+h3{font-size:18px;margin:22px 0 8px}
+p{margin:8px 0}
+.lede{color:var(--muted);font-size:17px;max-width:70ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+.spec{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.spec b{display:block;font-size:20px}
+.spec span{font-size:13px;color:var(--muted)}
+figure{margin:14px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.toggles label{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 10px;cursor:pointer;user-select:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:middle;border-radius:2px;background:var(--sw);border:1px solid var(--sb,transparent)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:0 6px;margin-right:4px}
+.callout{border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px}
+.callout.tip{background:var(--tip-soft);border-left:4px solid var(--ok)}
+.callout.warn{background:var(--warn-soft);border-left:4px solid var(--warn)}
+.callout b:first-child{margin-right:4px}
+.phase{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--accent);margin:28px 0 8px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+.step.done{opacity:.72}
+.step.done .shead h3{text-decoration:line-through;text-decoration-color:var(--ok)}
+.shead{display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer}
+.shead h3{margin:0;font-size:17px;flex:1}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.step.done .num{background:var(--ok)}
+.chk{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.chk input{width:20px;height:20px;accent-color:var(--ok)}
+.sbody{padding:0 16px 14px 58px}
+.sbody ol,.sbody ul{padding-left:20px;margin:6px 0}
+.sbody li{margin:4px 0}
+.chev{flex:none;transition:transform .2s;color:var(--muted)}
+.step.collapsed .sbody{display:none}
+.step.collapsed .chev{transform:rotate(-90deg)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end}
+.calc label{font-size:13px;color:var(--muted);display:block}
+.calc input{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.out{background:var(--accent-soft);border-radius:10px;padding:10px 12px}
+.out b{font-size:22px;display:block}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.two{grid-template-columns:1fr}.sbody{padding-left:16px}h1{font-size:25px}.bar{width:90px}}
+.muted{color:var(--muted)}
+a{color:var(--accent)}
+footer{max-width:1000px;margin:0 auto;padding:24px 16px 48px;color:var(--muted);font-size:13px}
+/* svg */
+.svg-t{font:12px system-ui,sans-serif;fill:var(--ink)}
+.svg-s{font:10.5px system-ui,sans-serif;fill:var(--muted)}
+.svg-b{font:bold 12px system-ui,sans-serif;fill:var(--ink)}
+.wallfill{fill:var(--wallfill)}
+.wall{fill:none;stroke:var(--wall);stroke-width:7;stroke-linejoin:round}
+.wall-thin{stroke:var(--wall);stroke-width:2}
+.chase{fill:var(--chase);stroke:var(--wall);stroke-width:1.5}
+.chase-d{fill:none;stroke:var(--wall);stroke-width:1.5;stroke-dasharray:6 4}
+.top{fill:var(--top);stroke:var(--top-stroke);stroke-width:2}
+.top2{fill:var(--top);fill-opacity:.55;stroke:var(--top-stroke);stroke-width:2;stroke-dasharray:7 4}
+.edging{fill:var(--edge)}
+.frame{fill:var(--frame-fill);stroke:var(--frame);stroke-width:1.6}
+.frame-d{fill:var(--frame-fill);fill-opacity:.7;stroke:var(--frame);stroke-width:1.6;stroke-dasharray:4 3}
+.zone{fill:var(--zone);stroke:var(--zone-stroke);stroke-width:1.5}
+.conv{fill:var(--conv)}
+.conv-t{font:bold 12px system-ui,sans-serif;fill:var(--conv-ink)}
+.conv-s{font:10.5px system-ui,sans-serif;fill:var(--conv-ink)}
+.tray{fill:none;stroke:var(--conv);stroke-width:2;stroke-dasharray:6 4}
+.tray-s{fill:var(--conv)}
+.arm{stroke:var(--conv);stroke-width:2.5}
+.mon{fill:none;stroke:var(--mon);stroke-width:4;stroke-dasharray:10 5;stroke-linecap:round}
+.grom{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.dim{stroke:var(--muted);stroke-width:1;fill:none}
+.dim-x{stroke:var(--muted);stroke-width:.8;stroke-dasharray:3 3}
+.cut{stroke:var(--cut);stroke-width:2.5;stroke-dasharray:10 5}
+.sheet{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.metal{fill:var(--muted)}
+.floor{stroke:var(--ink);stroke-width:2}
+.hide{display:none}
+@media print{
+  header.top,.toggles,.btns,.chev{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .step.collapsed .sbody{display:block}
+  .step,figure,.card{break-inside:avoid}
+  section{margin:16px 0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="hwrap">
+    <div class="hrow">
+      <div class="brand">Corner Desk Build <small>71″ front · 30″ high</small></div>
+      <div class="prog"><span id="progTxt">0 / 0 steps</span><div class="bar"><i id="progBar"></i></div></div>
+    </div>
+    <nav class="tabs">
+      <a href="#overview">Overview</a>
+      <a href="#corner">Corner</a>
+      <a href="#plan">Plan</a>
+      <a href="#elevation">Heights</a>
+      <a href="#materials">Materials</a>
+      <a href="#cutlist">Cut list</a>
+      <a href="#tools">Tools</a>
+      <a href="#calc">Calculator</a>
+      <a href="#steps">Build steps</a>
+      <a href="#addons">Add-ons</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ OVERVIEW ============ -->
+<section id="overview">
+  <h1>Trapezoid Corner Desk</h1>
+  <p class="lede">A corner desk shaped to fit around a boxed-in AC chase, sized so the front edging comes from a single 6′ 1×2, and both layers of its laminated 1½″ top come from one 4×8 sheet with room to spare. A sit/stand converter sits at the front center, with a laptop wing on one side and a paper wing on the other. The back and sides are held up by cleats screwed into the wall studs, and two legs carry the front, so it stays rock-solid when you type standing up.</p>
+  <div class="specs">
+    <div class="spec"><b>71″</b><span>front edge width</span></div>
+    <div class="spec"><b>28½″</b><span>depth, front to chase</span></div>
+    <div class="spec"><b>30″</b><span>desktop height</span></div>
+    <div class="spec"><b>1½″</b><span>laminated plywood top</span></div>
+    <div class="spec"><b>~8.4 ft²</b><span>surface</span></div>
+    <div class="spec"><b>~2 weekends</b><span>incl. finish cure time</span></div>
+  </div>
+  <div class="callout warn"><b>Why 30″, and the catch:</b> 30″ is standard desk height and gives more knee and leg room under the apron (about 25″). The converter's keyboard tray hangs about 1″ below the desktop, though, so at its lowest it will sit at about <b>29″</b>. Seated typing at 29″ suits someone about 5′10″ or taller. A shorter person needs the chair raised until their elbows are level with the tray, plus a footrest. Standing use isn't affected. The leveling feet give about ±½″ of adjustment after install.</div>
+  <div class="callout warn"><b>Before you cut anything:</b> every dimension assumes the walls meet at 90° and the chase face is at 45° to each wall. Check that your walls are square with a 3-4-5 triangle; see <a href="#corner">Corner</a>. The chase angles don't have to be exact: in Step 3 the back edge is cut 1″ long and then fitted to the real chase.</div>
+</section>
+
+<!-- ============ CORNER ============ -->
+<section id="corner">
+  <h2>What the corner needs</h2>
+  <div class="specs">
+    <div class="spec"><b>90°</b><span>wall to wall (check with 3-4-5)</span></div>
+    <div class="spec"><b>≈135°</b><span>each wall to chase face</span></div>
+    <div class="spec"><b>14″</b><span>chase face width</span></div>
+    <div class="spec"><b>≥ 50¼″</b><span>clear wall each side, from the corner</span></div>
+    <div class="spec"><b>&gt; 30″</b><span>chase height</span></div>
+  </div>
+  <div class="callout tip"><b>What the readings mean for this shape:</b> the top is a big right triangle with its tip cut off. The 90° tip matches square walls, so the two long sides are reliable straight from the sheet. Only the short back edge has to match the chase, and chase angles are hard to measure. Read each wall-to-chase angle with a sliding bevel: with square walls the two must add up to 270°. If they don't, the bevel blade probably sat on the chase's rounded corner bead. A 1° error is about ¼″ across the 14″ back edge, and 3° is about ¾″, so don't cut the back from either number. <b>Step 3 cuts the back 1″ long and scribes it to the real chase</b>, and the fitted back corners then set the sliding bevel for the cleat ends (Step 9).</div>
+</section>
+
+
+<!-- ============ PLAN ============ -->
+<section id="plan">
+  <h2>Plan view (from above)</h2>
+  <figure>
+    <div class="toggles">
+      <label><input type="checkbox" data-layer="L-zones" checked> Desktop layout</label>
+      <label><input type="checkbox" data-layer="L-frame"> Frame underneath</label>
+      <label><input type="checkbox" data-layer="L-dims" checked> Dimensions</label>
+    </div>
+    <svg viewBox="0 0 800 420" role="img" aria-label="Top view of trapezoid desk in the corner">
+      <polygon class="wallfill" points="0,0 800,0 800,420 796,420 400,24 4,420 0,420"/>
+      <polyline class="wall" points="4,420 400,24 796,420"/>
+      <text class="svg-b" x="40" y="270" transform="rotate(-45 40 270)">Wall A (left)</text>
+      <text class="svg-b" x="740" y="340" transform="rotate(45 740 340)" text-anchor="end">Wall B (right)</text>
+      <polygon class="chase" points="400,24 344,80 456,80"/>
+      <text class="svg-s" x="400" y="58" text-anchor="middle">chase</text>
+      <text class="svg-s" x="400" y="74" text-anchor="middle">14″ face</text>
+
+      <polygon class="top" points="344,80 456,80 684,308 116,308"/>
+      <polygon class="edging" points="122,302 678,302 684,308 116,308"/>
+
+      <!-- frame (under) -->
+      <g id="L-frame" class="hide">
+        <polygon class="frame-d" points="344,80 361,80 141,300 124,300"/>
+        <polygon class="frame-d" points="456,80 439,80 659,300 676,300"/>
+        <polygon class="frame-d" points="242,270 558,270 558,276 242,276"/>
+        <polygon class="frame-d" points="570,270 629,270 635,276 570,276"/>
+        <polygon class="frame-d" points="230,270 171,270 165,276 230,276"/>
+        <polygon class="frame-d" points="564,252 570,252 570,211 564,205"/>
+        <polygon class="frame-d" points="236,252 230,252 230,211 236,205"/>
+        <rect class="frame" x="558" y="252" width="12" height="24"/>
+        <rect class="frame" x="230" y="252" width="12" height="24"/>
+        <rect class="frame-d" x="320" y="104" width="64" height="32"/>
+        <text class="svg-s" x="352" y="124" text-anchor="middle">dock</text>
+        <text class="svg-s" x="246" y="264">leg</text>
+        <text class="svg-s" x="554" y="264" text-anchor="end">leg</text>
+        <text class="svg-s" x="262" y="176" transform="rotate(-45 262 176)" text-anchor="middle">wall cleat</text>
+        <text class="svg-s" x="538" y="176" transform="rotate(45 538 176)" text-anchor="middle">wall cleat</text>
+        <text class="svg-s" x="400" y="266" text-anchor="middle">front apron (4″ back)</text>
+        <text class="svg-s" x="578" y="232" text-anchor="start">brace</text>
+        <text class="svg-s" x="222" y="232" text-anchor="end">brace</text>
+      </g>
+
+      <!-- zones -->
+      <g id="L-zones">
+        <rect class="zone" x="200" y="228" width="112" height="72" rx="4"/>
+        <text class="svg-t" x="256" y="260" text-anchor="middle">laptop</text>
+        <text class="svg-s" x="256" y="276" text-anchor="middle">up to ~15″</text>
+        <rect class="zone" x="488" y="228" width="112" height="72" rx="4"/>
+        <text class="svg-t" x="544" y="260" text-anchor="middle">papers</text>
+        <text class="svg-s" x="544" y="276" text-anchor="middle">pens · notes</text>
+        <rect class="conv" x="340" y="164" width="120" height="144" rx="4"/>
+        <text class="conv-t" x="400" y="230" text-anchor="middle">converter</text>
+        <text class="conv-s" x="400" y="246" text-anchor="middle">15 × 18</text>
+        <rect class="tray" x="304" y="312" width="192" height="44" rx="4"/>
+        <text class="svg-t" x="400" y="332" text-anchor="middle">keyboard tray</text>
+        <text class="svg-s" x="400" y="347" text-anchor="middle">hangs in front · 29″</text>
+        <polyline class="mon" points="216,223 400,184 584,223"/>
+      </g>
+      <circle class="grom" cx="400" cy="112" r="9.5"/>
+
+      <!-- dims -->
+      <g id="L-dims">
+        <line class="dim-x" x1="116" y1="310" x2="116" y2="390"/>
+        <line class="dim-x" x1="684" y1="310" x2="684" y2="390"/>
+        <line class="dim" x1="116" y1="384" x2="684" y2="384"/>
+        <line class="dim" x1="116" y1="378" x2="116" y2="390"/><line class="dim" x1="684" y1="378" x2="684" y2="390"/>
+        <text class="svg-b" x="610" y="378" text-anchor="middle">71″ front</text>
+        <line class="dim-x" x1="458" y1="80" x2="788" y2="80"/>
+        <line class="dim-x" x1="686" y1="308" x2="788" y2="308"/>
+        <line class="dim" x1="780" y1="80" x2="780" y2="308"/>
+        <line class="dim" x1="774" y1="80" x2="786" y2="80"/><line class="dim" x1="774" y1="308" x2="786" y2="308"/>
+        <text class="svg-b" x="772" y="194" text-anchor="middle" transform="rotate(-90 772 194)">28½″ deep</text>
+        <text class="svg-b" x="182" y="210" text-anchor="middle" transform="rotate(-45 182 210)">≈ 40¼″ along wall</text>
+      </g>
+      <text class="svg-b" x="400" y="412" text-anchor="middle">▲ you sit here</text>
+    </svg>
+    <div class="legend">
+      <span style="--sw:var(--top);--sb:var(--top-stroke)">desktop</span>
+      <span style="--sw:var(--edge)">solid-wood front edge</span>
+      <span style="--sw:var(--conv)">converter</span>
+      <span style="--sw:transparent;--sb:var(--mon)">monitors (above, angled into a V)</span>
+      <span style="--sw:var(--zone);--sb:var(--zone-stroke)">work zones</span>
+      <span style="--sw:var(--frame-fill);--sb:var(--frame)">frame under top</span>
+      <span style="--sw:var(--bg);--sb:var(--ink)">2⅜″ cable grommet</span>
+    </div>
+    <figcaption>Turn on <b>Frame underneath</b> to see the wall cleats, front apron, legs and braces. The desk takes up about 50¼″ of each wall, measured from the corner and counting the chase. The apron and legs sit 4″ back from the front edge so the converter's clamps fit under the top.</figcaption>
+  </figure>
+
+  <div class="two">
+    <div class="card">
+      <h3 style="margin-top:0">Key layout rules</h3>
+      <ul>
+        <li><b>Converter</b>: centered, with its front <b>flush with the desk front edge</b> so the tray can drop in front.</li>
+        <li><b>Monitors</b>: angle each screen in about 10–15° to form a shallow V. The walls close in toward the corner, so a pair of monitors can't sit completely flat.</li>
+        <li><b>Grommet</b>: centered, 4″ from the back edge, right behind the converter.</li>
+        <li><b>Dock</b>: mounted under the top, next to the grommet.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Wing space</h3>
+      <p>Each wing beside the converter is about <b>28″ wide at the front edge</b> and narrows toward the back. A laptop up to about 15–16″ fits on the left wing with its front near the desk edge.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ELEVATION ============ -->
+<section id="elevation">
+  <h2>Front view &amp; heights</h2>
+  <figure>
+    <svg viewBox="0 0 720 430" role="img" aria-label="Front elevation with heights">
+      <line class="wall-thin" x1="76" y1="40" x2="76" y2="410"/>
+      <line class="wall-thin" x1="644" y1="40" x2="644" y2="410"/>
+      <text class="svg-s" x="80" y="36">wall A</text>
+      <text class="svg-s" x="640" y="36" text-anchor="end">wall B</text>
+      <rect class="chase-d" x="304" y="102" width="112" height="308"/>
+      <text class="svg-s" x="360" y="96" text-anchor="middle">chase behind · 38½″</text>
+
+      <rect class="conv" x="300" y="138" width="120" height="32" rx="3"/>
+      <text class="conv-s" x="360" y="158" text-anchor="middle">converter (lowered)</text>
+
+      <rect class="top" x="76" y="170" width="568" height="11.5"/>
+      <rect class="edging" x="76" y="170" width="568" height="11.5" opacity=".85"/>
+      <rect class="frame" x="125" y="181.5" width="470" height="28"/>
+      <text class="svg-s" x="142" y="199">apron</text>
+      <rect class="frame" x="190" y="209.5" width="12" height="196.5"/>
+      <rect class="frame" x="518" y="209.5" width="12" height="196.5"/>
+      <rect class="metal" x="192" y="406" width="8" height="4"/>
+      <rect class="metal" x="520" y="406" width="8" height="4"/>
+
+      <line class="arm" x1="306" y1="152" x2="282" y2="178"/>
+      <line class="arm" x1="414" y1="152" x2="438" y2="178"/>
+      <rect class="tray-s" x="264" y="178" width="192" height="8" rx="2"/>
+      <text class="svg-s" x="360" y="202" text-anchor="middle">keyboard tray (in front of edge)</text>
+
+      <line class="floor" x1="20" y1="410" x2="700" y2="410"/>
+      <text class="svg-s" x="690" y="424" text-anchor="end">floor (carpet)</text>
+
+      <!-- 27 -->
+      <line class="dim-x" x1="646" y1="170" x2="694" y2="170"/>
+      <line class="dim" x1="686" y1="170" x2="686" y2="410"/>
+      <line class="dim" x1="680" y1="170" x2="692" y2="170"/>
+      <text class="svg-b" x="702" y="290" text-anchor="middle" transform="rotate(-90 702 290)">30″ desktop</text>
+      <!-- 26 -->
+      <line class="dim-x" x1="44" y1="178" x2="262" y2="178"/>
+      <line class="dim" x1="52" y1="178" x2="52" y2="410"/>
+      <line class="dim" x1="46" y1="178" x2="58" y2="178"/>
+      <text class="svg-b" x="42" y="294" text-anchor="middle" transform="rotate(-90 42 294)">29″ keyboard</text>
+      <!-- knee -->
+      <line class="dim" x1="202" y1="300" x2="518" y2="300"/>
+      <line class="dim" x1="202" y1="294" x2="202" y2="306"/><line class="dim" x1="518" y1="294" x2="518" y2="306"/>
+      <text class="svg-t" x="262" y="294" text-anchor="middle">39½″ knee space</text>
+      <!-- c-c -->
+      <line class="dim" x1="196" y1="380" x2="524" y2="380"/>
+      <line class="dim" x1="196" y1="374" x2="196" y2="386"/><line class="dim" x1="524" y1="374" x2="524" y2="386"/>
+      <text class="svg-t" x="262" y="374" text-anchor="middle">41″ leg centers</text>
+      <!-- clearance -->
+      <line class="dim" x1="500" y1="210" x2="500" y2="410"/>
+      <text class="svg-t" x="506" y="340">≈25″ under apron</text>
+    </svg>
+    <figcaption>Viewed from the room, not to perspective: the walls actually angle back at 45°. The legs sit 15″ in from each front corner and 4″ back from the front edge, so nothing under the top blocks the converter's clamps.</figcaption>
+  </figure>
+  <div class="callout tip"><b>Ergonomics check</b> (if you're shorter than about 5′10″): at 30″ the tray sits at about 29″, which is high for seated typing. Raise the chair until the elbows are at about 90° with the hands on the tray, then add a footrest so the feet sit flat; most people under 5′10″ need one at this height. The top of the screen should be at or slightly below eye level.</div>
+</section>
+
+<!-- ============ MATERIALS ============ -->
+<section id="materials">
+  <h2>Shopping list</h2>
+  <div class="callout tip"><b>Pick a wood.</b> <b>Option A, red oak:</b> red oak plywood with a red oak 1×2 edge. It takes stain well and looks warm and classic. <b>Option B, birch:</b> birch plywood with a poplar or maple 1×2 edge. It's light and modern; use a clear coat only, because birch blotches when stained. In both cases the frame is pine (2×4s and 1×4), painted or stained.</div>
+  <div class="tw"><table>
+    <thead><tr><th>✓</th><th>Item</th><th>Qty</th><th>Used for</th><th>≈ Cost</th></tr></thead>
+    <tbody id="shop">
+      <tr><td><input type="checkbox"></td><td>¾″ × 4′ × 8′ hardwood plywood (PureBond red oak or birch)</td><td>1 sheet</td><td>Both top layers come from one sheet</td><td>$65–95</td></tr>
+      <tr><td><input type="checkbox"></td><td>1×2 × 6′ red oak (or poplar/maple for birch)</td><td>1</td><td>Front edging (71″ long point, ~1″ to spare)</td><td>$12–20</td></tr>
+      <tr><td><input type="checkbox"></td><td>1×4 × 8′ select pine or poplar</td><td>1</td><td>Aprons + braces</td><td>$14–24</td></tr>
+      <tr><td><input type="checkbox"></td><td>2×4 × 8′ premium/select stud (pick the straightest)</td><td>2</td><td>Legs (one board), wall cleats (the other)</td><td>$10–16</td></tr>
+      <tr><td><input type="checkbox"></td><td>Wood glue (Titebond II or III), 16 oz</td><td>1</td><td>Laminating, edging, frame</td><td>$6–9</td></tr>
+      <tr><td><input type="checkbox"></td><td>Pocket screws: 1¼″ coarse (box) + 2″ coarse (small box)</td><td>1 + 1</td><td>Frame (1¼″), cleats into top (2″)</td><td>$12–18</td></tr>
+      <tr><td><input type="checkbox"></td><td>#8 × 1¼″ wood screws</td><td>~33</td><td>Laminating the top (from underneath)</td><td>$5–7</td></tr>
+      <tr><td><input type="checkbox"></td><td>3⅛″ structural wood screws (GRK / Spax)</td><td>10–12</td><td>Wall cleats into studs</td><td>$10–14</td></tr>
+      <tr><td><input type="checkbox"></td><td>⅜″-16 leveling feet + matching threaded inserts</td><td>2 sets</td><td>Leg bottoms, fine height adjust</td><td>$8–14</td></tr>
+      <tr><td><input type="checkbox"></td><td>2⅜″ desk grommet + 2⅜″ hole saw (or Forstner)</td><td>1</td><td>Cable pass-through</td><td>$8–20</td></tr>
+      <tr><td><input type="checkbox"></td><td>Sandpaper: 120 / 150 / 180 / 220 / 320</td><td>pack</td><td>Prep &amp; between coats</td><td>$12–18</td></tr>
+      <tr><td><input type="checkbox"></td><td>Water-based poly, satin (Varathane / Minwax Polycrylic), 1 qt</td><td>1</td><td>Topcoat</td><td>$18–24</td></tr>
+      <tr><td><input type="checkbox"></td><td>Stain + pre-stain conditioner <span class="muted">(Option A only)</span>, or paint for the frame</td><td>opt.</td><td>Color</td><td>$15–30</td></tr>
+      <tr><td><input type="checkbox"></td><td>Under-desk power strip, Velcro ties, adhesive cable clips</td><td>—</td><td>Cable management</td><td>$15–30</td></tr>
+      <tr><td><input type="checkbox"></td><td>Pencil compass (a school one is fine), or a scrap block and pencil</td><td>1</td><td>Scribing the back edge to the chase</td><td>$0–5</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted" style="font-size:13px">Prices are rough; check your local store. Keep the plywood's factory edges intact, because they become the front edges. The layout leaves about 5″ of slack along the sheet's length, so a slightly short sheet or a dinged end is fine. The 1×2 is the tight one: measure it before you buy. It must really be 72″, and a split or damaged end eats into the 1″ you have for the miters.</p>
+</section>
+
+<!-- ============ CUT LIST ============ -->
+<section id="cutlist">
+  <h2>Cut list</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Part</th><th>Qty</th><th>Stock</th><th>Size</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag">A</span>Top layer 1 (show face)</td><td>1</td><td>¾″ ply</td><td>Trapezoid: front 69½″, back 14″, depth 27¾″</td><td>Cut exactly. Sides are 45° (≈39¼″ long). Back first cut 1″ long, then scribed to the chase (Step 3).</td></tr>
+      <tr><td><span class="tag">B</span>Top layer 2 (underneath)</td><td>1</td><td>¾″ ply</td><td>Same as A, plus ¼″ all around</td><td>Flush-trimmed to A after gluing</td></tr>
+      <tr><td><span class="tag">C</span>Front edging</td><td>1</td><td>1×2</td><td>71″ long point → 69½″ short point</td><td>45° miter both ends; brings depth to 28½″. Comes from the 6′ board with ~1″ to spare.</td></tr>
+      <tr><td><span class="tag">D</span>Legs</td><td>2</td><td>2×4 ripped to 3″ × 1½″</td><td>28″ <span class="muted">(confirm in calculator)</span></td><td>3″ face runs front to back</td></tr>
+      <tr><td><span class="tag">E</span>Center apron</td><td>1</td><td>1×4</td><td>39½″</td><td>Square ends, between the legs. Sets the frame 4″ back so the converter clamps clear it.</td></tr>
+      <tr><td><span class="tag">F</span>Outer aprons</td><td>2</td><td>1×4</td><td>≈ 8⅛″ long point</td><td>One end square, one end 45°. Cut to fit.</td></tr>
+      <tr><td><span class="tag">G</span>Leg braces</td><td>2</td><td>1×4</td><td>≈ 5⅞″ long point</td><td>One end square, one end 45°. Cut to fit.</td></tr>
+      <tr><td><span class="tag">H</span>Wall cleats</td><td>2</td><td>2×4</td><td>≈ 39″ long point</td><td>Back end angled to sit flat on the chase face (set the bevel from the fitted top, Step 9)</td></tr>
+      <tr><td><span class="tag">J</span>Dock cradle</td><td>1 set</td><td>ply offcut</td><td>Fit to the dock</td><td>U-shaped bracket under the top</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Plywood layout: both layers from one sheet</h3>
+  <figure>
+    <svg viewBox="0 0 800 420" role="img" aria-label="Plywood sheet cutting layout">
+      <rect class="sheet" x="16" y="16" width="768" height="384"/>
+      <polygon class="top" points="16,400 572,400 350,178 238,178"/>
+      <polygon class="top2" points="228,16 784,16 562,238 450,238"/>
+      <line class="cut" x1="572" y1="400" x2="188" y2="16"/>
+      <polyline class="dim-x" style="fill:none" points="238,178 294,122 350,178"/>
+      <line class="dim-x" x1="246" y1="170" x2="342" y2="170"/>
+      <text class="svg-s" x="294" y="160" text-anchor="middle">1st cut</text>
+      <polyline class="dim-x" style="fill:none" points="450,238 506,294 562,238"/>
+      <line class="dim-x" x1="458" y1="246" x2="554" y2="246"/>
+      <text class="svg-b" x="290" y="320" text-anchor="middle">A · LAYER 1 (show face)</text>
+      <text class="svg-s" x="290" y="338" text-anchor="middle">cut exactly on the lines</text>
+      <text class="svg-s" x="290" y="392" text-anchor="middle">front = factory edge (69½″)</text>
+      <text class="svg-b" x="510" y="90" text-anchor="middle">B · LAYER 2</text>
+      <text class="svg-s" x="510" y="108" text-anchor="middle">cut ¼″ outside the lines</text>
+      <text class="svg-s" x="510" y="32" text-anchor="middle">front = factory edge</text>
+      <text class="svg-t" x="414" y="236" transform="rotate(45 414 236)" style="fill:var(--cut)">CUT 1 · full-length 45°</text>
+      <text class="svg-s" x="90" y="60" text-anchor="middle">offcut</text>
+      <text class="svg-s" x="720" y="370" text-anchor="middle">offcut</text>
+      <text class="svg-s" x="400" y="414" text-anchor="middle">96″</text>
+      <text class="svg-s" x="8" y="210" text-anchor="middle" transform="rotate(-90 8 210)">48″</text>
+    </svg>
+    <figcaption>Measured from the sheet's bottom-left corner: Layer 1's front runs from 0 to 69½″ along the bottom edge, and its back edge (14″) runs from 27¾″ to 41¾″ at a height of 27¾″. Layer 2 is the same shape, upside down: front from 26½″ to 96″ along the top edge, back from 54¼″ to 68¼″ at 27¾″ down from the top. Cut 1 runs exactly on Layer 1's line. The dashed lines show each layer's full triangle tip and its first back cut, 1″ deeper than the final 27¾″; the tip is waste either way. The two angled sides are about <b>3½″ apart</b>, measured square to the cut, so there's room for Layer 2's ¼″ trim allowance and for a mistake. If you need to, slide either layer up to about 5″ along the sheet. The two offcuts are triangles about 26″ on a side, for the dock cradle and test cuts.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ TOOLS ============ -->
+<section id="tools">
+  <h2>Tools</h2>
+  <div class="two">
+    <div class="card">
+      <h3 style="margin-top:0">Required</h3>
+      <ul>
+        <li>Circular saw (sheet breakdown)</li>
+        <li>Straightedge or track for the circular saw (an 8′ ply rip works)</li>
+        <li>Miter saw (45° ends)</li>
+        <li>Drill/driver, plus a bit sized for your threaded inserts (check the package; usually ½″)</li>
+        <li>Pocket-hole jig</li>
+        <li>Router with a flush-trim bit (≥1″ cutting length) and a ¼″ roundover bit</li>
+        <li>Clamps, including 2 that open 30″ or more for the edging (or use blue tape and brads)</li>
+        <li>4′ level, stud finder</li>
+        <li>Speed square, combination square, framing square, sliding bevel</li>
+        <li>Pencil compass for scribing, ⅛″ spacer (a drill bit or shim)</li>
+        <li>Foam insulation board or 2×4s on the floor to support sheet cuts</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Recommended</h3>
+      <ul>
+        <li>Random-orbit sander <span class="muted">(strongly recommended)</span></li>
+        <li>Table saw (ripping the legs to 3″; a circular saw with a guide also works)</li>
+        <li>Jigsaw (backup for the scribed back cut)</li>
+        <li>Hand planer (fitting the back edge, flushing the edging)</li>
+        <li>Laser level (for the cleat lines)</li>
+        <li>Stud finder with AC detection</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALCULATOR ============ -->
+<section id="calc">
+  <h2>Height calculator</h2>
+  <p>Measure your laminated top's real thickness after Step 5. Plywood is usually about 23⁄32″, so two layers come to about 1 7⁄16″, not 1½″. Enter it here to get the exact cleat line and leg length.</p>
+  <div class="card">
+    <div class="calc">
+      <div><label for="cH">Desktop height (in)</label><input id="cH" type="number" step="0.0625" value="30"></div>
+      <div><label for="cT">Top thickness (in)</label><input id="cT" type="number" step="0.0625" value="1.4375"></div>
+      <div><label for="cL">Leveling foot height, set mid-range (in)</label><input id="cL" type="number" step="0.0625" value="0.5"></div>
+    </div>
+    <div class="calc" style="margin-top:12px">
+      <div class="out"><span class="muted" style="font-size:13px">Cleat top line above floor</span><b id="oC">—</b></div>
+      <div class="out"><span class="muted" style="font-size:13px">Leg length (D)</span><b id="oL">—</b></div>
+      <div class="out"><span class="muted" style="font-size:13px">Keyboard tray will sit at ≈</span><b id="oK">—</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEPS ============ -->
+<section id="steps">
+  <h2>Build steps</h2>
+  <div class="btns"><button id="expandAll">Expand all</button><button id="collapseDone">Collapse completed</button><button id="resetAll">Reset progress</button></div>
+
+  <div class="phase">Phase 1 · Prepare</div>
+
+  <div class="step" data-step="1"><div class="shead"><div class="num">1</div><h3>Check &amp; mark the corner</h3><label class="chk" onclick="event.stopPropagation()"><input type="checkbox"> done</label><span class="chev">▾</span></div>
+  <div class="sbody">
+    <p>No template needed. The top is a right triangle with its tip cut off, and with square walls the sides come straight off the sheet. The back edge gets fitted to the chase in Step 3, using Layer 1 itself.</p>
+    <ol>
+      <li>Check the walls are square. The chase fills the corner, so work on the floor: snap or tape a line 12″ out from each wall, parallel to it. From where the lines cross (in front of the chase), mark 3′ along one and 4′ along the other. The diagonal between the marks should be 5′.</li>
+      <li>Read each wall-to-chase angle with a sliding bevel. They'll be about 135°, and probably won't add up to exactly 270°, which is why the back edge is scribed rather than cut from the numbers.</li>
+      <li>At 30″ high, mark a level line on both walls and across the chase face. Measure the chase face: it should be about 14″.</li>
+      <li>Hold a straightedge or level along each wall at desk height to look for bows. A gap up to ⅛″ is normal and will be hidden.</li>
+      <li>Note any outlets, trim or anything sticking out between 27″ and 30″ high.</li>
+      <li>Find and mark the studs along both walls between about 27″ and 30″ high.</li>
+    </ol>
+  </div></div>
+
+  <div class="step" data-step="2"><div class="shead"><div class="num">2</div><h3>Buy &amp; acclimate materials</h3><label class="chk" onclick="event.stopPropagation()"><input type="checkbox"> done</label><span class="chev">▾</span></div>
+  <div class="sbody">
+    <ul>
+      <li>Sight down every 2×4 and 1×4: pick ones with no twist or bow. For the 2×4s, look for tight grain and few knots.</li>
+      <li>Check the plywood for a flat sheet with no damaged factory edges.</li>
+      <li>Let everything sit in the house (or a dry garage) for 2–3 days before cutting.</li>
+    </ul>
+  </div></div>
+
+  <div class="phase">Phase 2 · Build the top</div>
+
+  <div class="step" data-step="3"><div class="shead"><div class="num">3</div><h3>Cut the plywood &amp; fit the back to the chase</h3><label class="chk" onclick="event.stopPropagation()"><input type="checkbox"> done</label><span class="chev">▾</span></div>
+  <div class="sbody">
+    <p><b>A. Lay out the two triangles</b> (see the <a href="#cutlist">sheet layout</a>)</p>
+    <ol>
+      <li>Lay the sheet <b>good face down</b> on foam board (the circular saw tears out the top face).</li>
+      <li><b>Layer 1:</b> along the bottom factory edge, mark 0 and 69½″. From each mark draw a 45° line inward; they meet at a point 34¾″ up, at 34¾″ along. Check it with a framing square: the tip must be exactly 90°.</li>
+      <li>Draw the <b>first back cut</b> parallel to the front, <b>28¾″ up</b>. It should be about 12″ long. That's 1″ deeper than the final 27¾″, which is your fitting allowance.</li>
+      <li><b>Layer 2:</b> the same, upside down, with its front along the top factory edge from 26½″ to 96″.</li>
+    </ol>
+    <p><b>B. Cut</b></p>
+    <ol>
+      <li><b>Cut 1:</b> the long 45° cut along Layer 1's right side, using your straightedge. This splits the sheet into two pieces you can handle.</li>
+      <li>Layer 1: cut its other side <b>exactly on the line</b>, then the first back cut.</li>
+      <li>Layer 2: cut about ¼″ <b>outside</b> its lines, including the back.</li>
+      <li>Mark the show face on Layer 1 right away (an X in painter's tape).</li>
+    </ol>
+    <p><b>C. Fit Layer 1 to the chase</b> (with a helper)</p>
+    <ol>
+      <li>Support Layer 1 at about desk height on sawhorses or boxes, show face up, and slide it into the corner. Its back edge will hit the chase before its sides reach the walls.</li>
+      <li>Shift it until the <b>gap between each side and its wall is the same</b>, measured near the front corners. Write that gap down; it should be roughly ¾″.</li>
+      <li>Work out how far the top still has to move in: <b>move-in = (side gap − ⅛″) × 1.4</b>. For example, a ¾″ gap gives (¾ − ⅛) × 1.4 ≈ ⅞″.</li>
+      <li><b>Scribe:</b> open the compass to the move-in distance. Keeping its two legs pointing straight back, square to the front edge, run the point along the chase face so the pencil draws a line on the top. The line copies the chase's real angle, rounded bead included.</li>
+      <li>No compass? Measure the gap between the back edge and the chase at each back corner (front to back). At each corner, mark a point that's <i>move-in minus that gap</i> in from the back edge, and connect the two points.</li>
+      <li>Cut to the line (circular saw with a straightedge, or jigsaw and sand). Undercut it 1–2° so the top edge is the part that meets the chase.</li>
+      <li>Test again: the sides should now sit about ⅛″ off each wall, with the back snug to the chase. If one back corner touches first, plane or sand that corner and retest. Remove a little at a time.</li>
+      <li>Soften the two back corners slightly so they don't ride on the chase's rounded corner bead.</li>
+    </ol>
+    <p><b>D. While it's in place</b></p>
+    <ol>
+      <li>Set the converter on it and check the tray clears the front edge. Lay out the monitors in a V at about 10–15° per screen. Put your laptop on the left wing.</li>
+      <li>Set the sliding bevel to each back corner and write both angles down, marked left and right. Step 9 uses them for the cleat ends.</li>
+    </ol>
+    <div class="callout tip"><b>Layer 2 doesn't need fitting.</b> It only has to be a little bigger than Layer 1 everywhere. The flush-trim pass in Step 5 copies Layer 1's fitted back edge onto it.</div>
+  </div></div>
+
+  <div class="step" data-step="4"><div class="shead"><div class="num">4</div><h3>Laminate the two layers</h3><label class="chk" onclick="event.stopPropagation()"><input type="checkbox"> done</label><span class="chev">▾</span></div>
+  <div class="sbody">
+    <ol>
+      <li>Place Layer 1 <b>show face down</b> on a flat surface (sawhorses with straight 2×4s across work).</li>
+      <li>Roll an even coat of glue on Layer 1's back. Set Layer 2 on top, overhanging about ¼″ all around.</li>
+      <li>Drive #8 × 1¼″ screws <b>through Layer 2 into Layer 1</b> on a roughly 8″ grid. Keep them at least 2″ from the edges and out of the grommet spot (center, 4″ from the back edge).</li>
+      <li>Add weight or clamps around the edges and let it cure overnight.</li>
+    </ol>
+    <div class="callout warn"><b>Screw length matters:</b> 1¼″ is the maximum. Anything longer can come through the show face.</div>
+  </div></div>
+
+  <div class="step" data-step="5"><div class="shead"><div class="num">5</div><h3>Flush-trim Layer 2</h3><label class="chk" onclick="event.stopPropagation()"><input type="checkbox"> done</label><span class="chev">▾</span></div>
+  <div class="sbody">
+    <ol>
+      <li>Keep the top <b>Layer 2 up</b>. With the flush-trim bit, the router base rides on Layer 2 and the bearing follows Layer 1's edge.</li>
+      <li>Trim all four edges, moving counter-clockwise around the outside.</li>
+      <li>Measure the real thickness and enter it in the <a href="#calc">calculator</a>.</li>
+    </ol>
+  </div></div>
+
+  <div class="step" data-step="6"><div class="shead"><div class="num">6</div><h3>Add the solid-wood front edge</h3><label class="chk" onclick="event.stopPropagation()"><input type="checkbox"> done</label><span class="chev">▾</span></div>
+  <div class="sbody">
+    <ol>
+      <li>Cut the 1×2 a little long. Miter one end at 45° to continue the side line of the top.</li>
+      <li>Hold it in place, mark the other end, and miter it so the long point is about 71″. The 6′ board leaves only about 1″ to spare, so cut the first miter right at one end, then sneak up on the second: cut it a little long and trim until it fits.</li>
+      <li>Glue it to the front edge (1½″ face against the plywood edge) and clamp across the depth. If your clamps are too short, use blue tape pulled tight every 4″, or a few 1¼″ brads.</li>
+      <li>When it's dry, plane or sand the edging flush with the top surface. 1×2 stock is 1½″ wide and the top is about 1 7⁄16″, so there's a hair to remove.</li>
+    </ol>
+  </div></div>
+
+  <div class="step" data-step="7"><div class="shead"><div class="num">7</div><h3>Shape the edges &amp; drill the grommet hole</h3><label class="chk" onclick="event.stopPropagation()"><input type="checkbox"> done</label><span class="chev">▾</span></div>
+  <div class="sbody">
+    <ol>
+      <li>Rout a ¼″ roundover on the top front edge and lightly on the bottom front edge. That's where wrists and legs touch.</li>
+      <li>Ease the side and back edges by hand with sandpaper. They sit against the walls, so they don't need routing.</li>
+      <li>Grommet: mark the centerline, 4″ from the back edge. Drill with the 2⅜″ hole saw from the top until the pilot bit pokes through, then finish from underneath to avoid tear-out.</li>
+    </ol>
+  </div></div>
+
+  <div class="phase">Phase 3 · Build the base</div>
+
+  <div class="step" data-step="8"><div class="shead"><div class="num">8</div><h3>Mill the legs</h3><label class="chk" onclick="event.stopPropagation()"><input type="checkbox"> done</label><span class="chev">▾</span></div>
+  <div class="sbody">
+    <ol>
+      <li>Crosscut two pieces from the straightest 2×4, about 30″ long.</li>
+      <li>On the table saw, rip about ¼″ off one edge to remove the rounded corner. Flip it and rip to <b>3″ wide</b>, which gives crisp square legs at 3″ × 1½″.</li>
+      <li>Crosscut both legs to the exact length from the <a href="#calc">calculator</a> (about 28″). Clamp them together for the cut so they come out identical.</li>
+      <li>Drill the bottom center of each leg for the threaded insert and drive it in straight. A bolt with a jam nut chucked in the drill works as a driver.</li>
+      <li>Ease the long edges with the ⅛″ roundover or sandpaper.</li>
+    </ol>
+  </div></div>
+
+  <div class="step" data-step="9"><div class="shead"><div class="num">9</div><h3>Cut the aprons, braces &amp; cleats</h3><label class="chk" onclick="event.stopPropagation()"><input type="checkbox"> done</label><span class="chev">▾</span></div>
+  <div class="sbody">
+    <ol>
+      <li><b>E, center apron</b>: 1×4 at <b>39½″</b> with square ends.</li>
+      <li><b>F, outer aprons</b> and <b>G, braces</b>: cut them about 1″ long for now. You'll trim them to fit in Step 11.</li>
+      <li><b>H, wall cleats</b>: 2×4 at about 39″, both from one board. Miter the back end to match the chase, using the two back-corner angles you recorded in Step 3 (about 45°; the two sides may differ). For the miter, stand the board on its edge against the fence so the angle runs across the 1½″ thickness.</li>
+    </ol>
+    <div class="callout tip"><b>45° ends on F, G and H</b> all lie flat against an angled surface: the cleat face or the chase face. Test the angle on scrap against the fitted top first.</div>
+  </div></div>
+
+  <div class="step" data-step="10"><div class="shead"><div class="num">10</div><h3>Drill pocket holes</h3><label class="chk" onclick="event.stopPropagation()"><input type="checkbox"> done</label><span class="chev">▾</span></div>
+  <div class="sbody">
+    <ul>
+      <li><b>Center apron (E)</b>: two holes in each end (into the legs), plus five holes along the top edge on the <b>inside face</b> (into the top). ¾″ setting.</li>
+      <li><b>Outer aprons (F)</b>: two at the square end (into the leg), one along the top edge. ¾″ setting.</li>
+      <li><b>Braces (G)</b>: two at the square end (into the leg's back face), one along the top edge. ¾″ setting.</li>
+      <li><b>Wall cleats (H)</b>: three along the <b>room-facing</b> face, aimed up into the top. 1½″ setting.</li>
+    </ul>
+    <div class="callout warn"><b>Cleat screws:</b> use <b>2″</b> pocket screws, not 2½″. The top is only about 1 7⁄16″ thick. Test one in scrap stacked to the same thickness first.</div>
+  </div></div>
+
+  <div class="step" data-step="11"><div class="shead"><div class="num">11</div><h3>Dry-fit &amp; assemble the base frame</h3><label class="chk" onclick="event.stopPropagation()"><input type="checkbox"> done</label><span class="chev">▾</span></div>
+  <div class="sbody">
+    <ol>
+      <li>Set the top <b>upside down</b> on blankets. Draw layout lines on the underside:
+        <ul>
+          <li>Apron line: <b>4″ in from the front edge</b>, measured from the face of the solid-wood edging (this is the front face of the apron and legs). The converter clamps to the underside and needs 3¾″ clear behind the edge; 4″ leaves ¼″ to spare.</li>
+          <li>Cleat lines: 1⅝″ in from each side edge, parallel to it (1½″ cleat plus ⅛″ wall gap).</li>
+          <li>Leg centers: <b>15″ in from each front corner tip</b>, measured along the front edge, then squared back to the apron line. That puts them 41″ apart, center to center.</li>
+        </ul></li>
+      <li>Glue and pocket-screw the center apron between the two legs, flush at the top and the front. Check it's square.</li>
+      <li>Set that H-shape on the top on its lines. Trim the outer aprons (F) and braces (G) until their 45° ends just meet the cleat lines, then attach them to the legs.</li>
+      <li>Check that the legs are square to the top in both directions. <b>Don't screw the base to the top yet</b>; finishing comes first.</li>
+    </ol>
+  </div></div>
+
+  <div class="phase">Phase 4 · Finish</div>
+
+  <div class="step" data-step="12"><div class="shead"><div class="num">12</div><h3>Sand</h3><label class="chk" onclick="event.stopPropagation()"><input type="checkbox"> done</label><span class="chev">▾</span></div>
+  <div class="sbody">
+    <ul>
+      <li><b>Top</b>: 150 → 180 → 220 only. The face veneer is very thin (about 1⁄32″), so don't start coarse and don't dwell on one spot.</li>
+      <li><b>Edging and frame</b>: 120 → 150 → 180.</li>
+      <li>Vacuum, then wipe with a damp microfiber cloth.</li>
+    </ul>
+  </div></div>
+
+  <div class="step" data-step="13"><div class="shead"><div class="num">13</div><h3>Apply finish</h3><label class="chk" onclick="event.stopPropagation()"><input type="checkbox"> done</label><span class="chev">▾</span></div>
+  <div class="sbody">
+    <ol>
+      <li>Optional color: use pre-stain conditioner, then stain (Option A), or paint the frame.</li>
+      <li>Apply 3 coats of water-based poly to the top and edging. Sand lightly with 320 between coats.</li>
+      <li>Apply 1–2 coats to the underside and the frame. This seals it and keeps the top from cupping.</li>
+      <li>Let it cure at least 72 hours before installing. Poly reaches full hardness in about 7 days, so go easy on the surface for the first week.</li>
+    </ol>
+  </div></div>
+
+  <div class="phase">Phase 5 · Install</div>
+
+  <div class="step" data-step="14"><div class="shead"><div class="num">14</div><h3>Mount the wall cleats</h3><label class="chk" onclick="event.stopPropagation()"><input type="checkbox"> done</label><span class="chev">▾</span></div>
+  <div class="sbody">
+    <ol>
+      <li>Measure up from the floor near the corner to the <b>cleat top line</b> from the calculator (about 28 9⁄16″). Mark it and extend a level line along both walls, from the chase face out about 40″.</li>
+      <li>Check that both lines meet the chase at the same height.</li>
+      <li>Hold each cleat on its line with the mitered end tight to the chase face, pocket holes facing the room. Pre-drill and drive two 3⅛″ structural screws into every stud it crosses (2–3 studs per cleat, so up to 12 screws).</li>
+      <li>Lay a level across from cleat to cleat to confirm they're on the same plane.</li>
+    </ol>
+    <div class="callout warn"><b>Wiring:</b> don't drive screws directly above or below an outlet or switch, because wires usually run vertically from them. Use a stud finder with AC detection if you have one.</div>
+  </div></div>
+
+  <div class="step" data-step="15"><div class="shead"><div class="num">15</div><h3>Attach the base &amp; set the desk in place</h3><label class="chk" onclick="event.stopPropagation()"><input type="checkbox"> done</label><span class="chev">▾</span></div>
+  <div class="sbody">
+    <ol>
+      <li>With the top upside down (in the room or nearby), set the base on its lines and drive the 1¼″ pocket screws from the aprons and braces into the top.</li>
+      <li>Thread the leveling feet in to about the middle of their range.</li>
+      <li>With a helper, flip the desk and lower the back onto the cleats, feet first at the front. Fully assembled it weighs about 55–60 lb.</li>
+      <li>Adjust the feet until the top is level both ways and sits tight on both cleats.</li>
+      <li>Drive the 2″ pocket screws up from the cleats into the top. If the outer aprons and braces touch the cleats, add a screw at each of those meeting points.</li>
+      <li>Lean on the front edge and push side to side. It shouldn't move at all.</li>
+    </ol>
+  </div></div>
+
+  <div class="step" data-step="16"><div class="shead"><div class="num">16</div><h3>Cable management &amp; dock</h3><label class="chk" onclick="event.stopPropagation()"><input type="checkbox"> done</label><span class="chev">▾</span></div>
+  <div class="sbody">
+    <ol>
+      <li>Press in the grommet.</li>
+      <li><b>Dock cradle</b>: from the plywood offcut, make a U-shaped bracket. Two side strips plus a bottom shelf, sized to the dock plus ⅛″, with the ends open for the cables. Screw it under the top next to the grommet, on the laptop side.</li>
+      <li>Screw a power strip under the back of the top, out of knee range.</li>
+      <li>Route the monitor, converter and laptop cables through the grommet. Bundle them with Velcro and clip them along the cleats.</li>
+    </ol>
+  </div></div>
+
+  <div class="step" data-step="17"><div class="shead"><div class="num">17</div><h3>Set up the converter &amp; check the fit</h3><label class="chk" onclick="event.stopPropagation()"><input type="checkbox"> done</label><span class="chev">▾</span></div>
+  <div class="sbody">
+    <ol>
+      <li>Center the converter with its front <b>flush with the front edge</b> and tighten its clamps. Check that they grip only the top and don't touch the apron.</li>
+      <li>Run it through its full range: the tray must clear the front edge at every height.</li>
+      <li>Angle the monitors into a V (about 10–15° each) and check that both clear the walls at the lowest and highest positions.</li>
+      <li>Seated check: elbows at about 90°, wrists flat, screen top at eye level or slightly below. Fine-tune with the chair, or with the feet (up to about ±½″).</li>
+      <li>Standing check, for your height: raise it until the elbows are at 90°.</li>
+    </ol>
+    <div class="callout tip"><b>Done!</b> See the add-ons below for ideas once you've used it for a while.</div>
+  </div></div>
+</section>
+
+<!-- ============ ADDONS ============ -->
+<section id="addons">
+  <h2>Future add-ons</h2>
+  <div class="two">
+    <div class="card"><h3 style="margin-top:0">Shallow drawer</h3><p>A 2–3″ pencil drawer under the paper wing, hung on side-mount slides from the outer apron and a hanger block. It can't go in the center, where the knee space is.</p></div>
+    <div class="card"><h3 style="margin-top:0">Cable tray</h3><p>A wire-mesh or plywood trough under the back edge to hold the power strip and extra cable.</p></div>
+    <div class="card"><h3 style="margin-top:0">Chase shelf</h3><p>A matching wood cap on the chase top (38½″) to make it a proper corner shelf.</p></div>
+    <div class="card"><h3 style="margin-top:0">Headphone hook</h3><p>An under-desk hook on the outer apron, on either side.</p></div>
+  </div>
+</section>
+
+</main>
+<footer>Corner Desk Build Guide · 71″ front, 28½″ deep, 30″ high. Progress checkmarks are saved in this browser only.</footer>
+
+<script>
+(function(){
+  var KEY='deskguide.v1';
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){state={};}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+  // steps
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  function updateProg(){
+    var done=steps.filter(function(s){return s.classList.contains('done');}).length;
+    document.getElementById('progTxt').textContent=done+' / '+steps.length+' steps';
+    document.getElementById('progBar').style.width=(steps.length?done/steps.length*100:0)+'%';
+  }
+  steps.forEach(function(s){
+    var id='s'+s.dataset.step, cb=s.querySelector('.chk input');
+    if(state[id]){cb.checked=true;s.classList.add('done','collapsed');}
+    cb.addEventListener('change',function(){
+      state[id]=cb.checked; s.classList.toggle('done',cb.checked);
+      if(cb.checked) s.classList.add('collapsed');
+      save(); updateProg();
+    });
+    s.querySelector('.shead').addEventListener('click',function(){s.classList.toggle('collapsed');});
+  });
+  updateProg();
+  document.getElementById('expandAll').onclick=function(){steps.forEach(function(s){s.classList.remove('collapsed');});};
+  document.getElementById('collapseDone').onclick=function(){steps.forEach(function(s){if(s.classList.contains('done'))s.classList.add('collapsed');});};
+  document.getElementById('resetAll').onclick=function(){
+    var b=this; if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Click again to reset';setTimeout(function(){delete b.dataset.arm;b.textContent='Reset progress';},3000);return;}
+    delete b.dataset.arm; b.textContent='Reset progress';
+    steps.forEach(function(s){var cb=s.querySelector('.chk input');cb.checked=false;s.classList.remove('done','collapsed');delete state['s'+s.dataset.step];});
+    save();updateProg();
+  };
+
+  // shopping list
+  [].slice.call(document.querySelectorAll('#shop input')).forEach(function(cb,i){
+    var id='shop'+i; if(state[id])cb.checked=true;
+    cb.addEventListener('change',function(){state[id]=cb.checked;save();});
+  });
+
+  // layers
+  [].slice.call(document.querySelectorAll('[data-layer]')).forEach(function(cb){
+    var g=document.getElementById(cb.dataset.layer);
+    function apply(){g.classList.toggle('hide',!cb.checked);}
+    cb.addEventListener('change',apply); apply();
+  });
+
+  // calculator
+  function frac(x){
+    if(!isFinite(x))return '—';
+    var n=Math.round(x*16), w=Math.floor(n/16), r=n%16, d=16;
+    while(r&&r%2===0&&d>1){r/=2;d/=2;}
+    return (w?w:'')+(r?(w?' ':'')+r+'⁄'+d:'')+(w||r?'″':'0″');
+  }
+  var ids=['cH','cT','cL'];
+  ids.forEach(function(k){
+    var el=document.getElementById(k);
+    var sk='calc_'+k+(k==='cH'?'_30':'');
+    if(state[sk]!=null) el.value=state[sk];
+    el.addEventListener('input',function(){state[sk]=el.value;save();calc();});
+  });
+  function calc(){
+    var H=parseFloat(cH.value),T=parseFloat(cT.value),L=parseFloat(cL.value);
+    document.getElementById('oC').textContent=frac(H-T);
+    document.getElementById('oL').textContent=frac(H-T-L);
+    document.getElementById('oK').textContent=frac(H-1);
+  }
+  calc();
+})();
+</script>
+</body>
+</html>

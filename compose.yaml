@@ -1,0 +1,31 @@
+# Static content site. Builds the image from this repository and joins edge's shared network; edge's Caddy
+# routes CONTENT_DOMAIN here (see ~/edge/sites/content.caddy). Publishes no ports.
+# Deploy or update: git pull && docker compose up -d --build
+name: static-content
+
+services:
+  web:
+    build: .
+    image: static-content-web
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    # Caddy wants writable data/config folders even with TLS and the admin API off.
+    tmpfs:
+      - /data
+      - /config
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    networks:
+      edge:
+        aliases: [content-web]
+
+networks:
+  edge:
+    external: true
+    name: edge

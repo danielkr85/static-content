@@ -1,0 +1,14 @@
+{
+  "name": "static-content",
+  "private": true,
+  "type": "module",
+  "description": "Build plans, guides and blog posts as standalone HTML files, with a generated landing page.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "add": "node scripts/add.mjs"
+  }
+}

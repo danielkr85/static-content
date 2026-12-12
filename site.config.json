@@ -1,0 +1,10 @@
+{
+  "title": "Workshop Notes",
+  "tagline": "Build plans, guides and write-ups",
+  "baseUrl": "",
+  "categories": {
+    "build-plans": { "label": "Build plans", "icon": "📐", "order": 1 },
+    "guides": { "label": "Guides", "icon": "🧭", "order": 2 },
+    "blog": { "label": "Blog", "icon": "✍️", "order": 3 }
+  }
+}

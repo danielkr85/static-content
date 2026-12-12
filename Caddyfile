@@ -1,0 +1,45 @@
+# The site's own Caddy, inside its container: plain HTTP on :8080, reached only by edge's Caddy over the shared
+# "edge" network. TLS, HSTS and access logging are done by edge (~/edge/sites/content.caddy).
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:8080 {
+	root * /srv
+	encode zstd gzip
+
+	# /build-plans/corner-desk.html → /build-plans/corner-desk, so every page has one address.
+	@dotHtml {
+		path_regexp dothtml ^(.+)\.html$
+		not path */index.html /404.html
+	}
+	redir @dotHtml {re.dothtml.1} permanent
+
+	# Clean URLs: /build-plans/corner-desk serves corner-desk.html.
+	try_files {path} {path}.html {path}/index.html
+
+	header X-Content-Type-Options "nosniff"
+
+	# The landing page and 404 are generated here and need nothing inline.
+	@ours path / /index.html /404.html
+	header @ours Content-Security-Policy "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+	# Documents are your own HTML with inline scripts and styles, so only the risky bits are locked down.
+	@docs not path / /index.html /404.html
+	header @docs Content-Security-Policy "object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+
+	# Images, fonts, scripts and styles: cached for a day. Pages: revalidated on every visit (cheap, thanks to
+	# ETag), so a new deploy shows up right away.
+	@assets path *.png *.jpg *.jpeg *.gif *.webp *.avif *.svg *.ico *.woff2 *.pdf *.mp4 *.css *.js
+	header @assets Cache-Control "public, max-age=86400"
+	@pages not path *.png *.jpg *.jpeg *.gif *.webp *.avif *.svg *.ico *.woff2 *.pdf *.mp4 *.css *.js
+	header @pages Cache-Control "no-cache"
+
+	file_server
+
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+}
