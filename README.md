@@ -1,6 +1,6 @@
 # static-content
 
-Build plans, guides and blog posts, each one a standalone HTML file, with a generated landing page that lists
+Build plans, guides, recipes and blog posts, each one a standalone HTML file, with a generated landing page that lists
 them by category and tag. Served at a subdomain through [edge](../edge) (`sites/content.caddy`).
 
 ```

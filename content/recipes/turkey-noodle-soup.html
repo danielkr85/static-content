@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turkey Noodle Soup</title>
+<meta name="description" content="Stovetop turkey noodle soup from a leftover carcass, with homemade stock, fresh egg noodles, carrots, celery and classic herbs. Serves 6 to 8.">
+<meta name="tags" content="soup, turkey, noodles, dinner">
+<meta name="date" content="2026-12-22">
+<style>
+:root{
+  --bg:#f7f3ec; --panel:#fffdf9; --ink:#2a2420; --muted:#6f655c; --line:#ddd3c4;
+  --accent:#b5651d; --accent-soft:#f3e2cf; --ok:#3f7d4e; --warn:#a33b2b; --warn-soft:#f8e1dc; --tip-soft:#e4efe3;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1c1916; --panel:#26221e; --ink:#efe8de; --muted:#b0a59a; --line:#3d3731;
+    --accent:#e39a54; --accent-soft:#3d2c1c; --ok:#7cc08d; --warn:#ef8a78; --warn-soft:#3e2420; --tip-soft:#22321f;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+nav.tabs{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--line);display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px}
+nav.tabs a{color:var(--muted);text-decoration:none;font-size:14px;padding:5px 10px;border-radius:8px}
+nav.tabs a:hover{background:var(--accent-soft);color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:32px;line-height:1.2;margin:12px 0 6px}
+h2{font-size:23px;margin:36px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--accent)}
+h3{font-size:17px;margin:20px 0 8px}
+.lede{color:var(--muted)}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+.spec{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.spec b{display:block;font-size:20px}
+.spec span{font-size:13px;color:var(--muted)}
+ul.check,ol.check{list-style:none;margin:8px 0;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;counter-reset:step}
+.check li{border-bottom:1px solid var(--line)}
+.check li:last-child{border-bottom:0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;cursor:pointer}
+.check input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--ok)}
+.check input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--ok)}
+ol.check span::before{counter-increment:step;content:counter(step) ". ";font-weight:700;color:var(--accent)}
+.callout{border-radius:10px;padding:10px 14px;margin:12px 0;font-size:15px}
+.tip{background:var(--tip-soft);border-left:4px solid var(--ok)}
+.warn{background:var(--warn-soft);border-left:4px solid var(--warn)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.tools span{font-size:14px;color:var(--muted)}
+button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+@media print{
+  :root{--bg:#fff;--panel:#fff;--ink:#000;--muted:#333;--line:#ccc;--accent:#000;--accent-soft:#fff;--ok:#000;--warn:#000;--warn-soft:#fff;--tip-soft:#fff}
+  nav.tabs,.tools{display:none}
+  body{font-size:12px}
+  h2{margin-top:18px}
+  .check label{padding:3px 10px}
+  li,.callout{break-inside:avoid}
+  h2,h3{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<nav class="tabs" aria-label="Sections">
+  <a href="#stock">Stock</a>
+  <a href="#noodles">Noodles</a>
+  <a href="#soup">Soup</a>
+  <a href="#storage">Storage</a>
+</nav>
+<main>
+  <h1>Turkey Noodle Soup</h1>
+  <p class="lede">Stock from the holiday turkey carcass, fresh egg noodles, carrots, celery and classic herbs.</p>
+  <div class="specs">
+    <div class="spec"><b>6–8</b><span>servings</span></div>
+    <div class="spec"><b>About 5 hr</b><span>total, mostly unattended</span></div>
+    <div class="spec"><b>3–4 hr</b><span>stock simmer</span></div>
+    <div class="spec"><b>8 qt</b><span>pot or larger</span></div>
+  </div>
+  <div class="callout warn"><b>Carcass check:</b> use it only if it went into the freezer within 3–4 days of cooking. Thaw it in the fridge (not on the counter), or put it in the pot frozen and allow extra time.</div>
+  <div class="tools">
+    <button type="button" id="print">Print</button>
+    <button type="button" id="reset">Clear checkmarks</button>
+    <span id="progress" aria-live="polite"></span>
+  </div>
+
+  <h2 id="stock">1. Stock</h2>
+  <h3>Ingredients</h3>
+  <ul class="check">
+    <li><label><input type="checkbox" id="s-carcass"><span>1 turkey carcass</span></label></li>
+    <li><label><input type="checkbox" id="s-onion"><span>2 onions, quartered</span></label></li>
+    <li><label><input type="checkbox" id="s-carrot"><span>3 carrots, in big chunks</span></label></li>
+    <li><label><input type="checkbox" id="s-celery"><span>3 celery ribs, in big chunks</span></label></li>
+    <li><label><input type="checkbox" id="s-garlic"><span>4 garlic cloves, smashed</span></label></li>
+    <li><label><input type="checkbox" id="s-herbs"><span>2 bay leaves, 4 thyme sprigs, a handful of parsley stems</span></label></li>
+    <li><label><input type="checkbox" id="s-pepper"><span>1 tsp whole peppercorns</span></label></li>
+    <li><label><input type="checkbox" id="s-water"><span>4–5 quarts cold water</span></label></li>
+  </ul>
+  <h3>Steps</h3>
+  <ol class="check">
+    <li><label><input type="checkbox" id="s1"><span>Break up the carcass so it fits the pot. Add everything else and cover with the cold water by about an inch.</span></label></li>
+    <li><label><input type="checkbox" id="s2"><span>Bring slowly to a bare simmer and skim off the foam. Don't let it boil hard, which clouds the stock.</span></label></li>
+    <li><label><input type="checkbox" id="s3"><span>Simmer uncovered for 3–4 hours. Add hot water if the bones poke far out of the liquid.</span></label></li>
+    <li><label><input type="checkbox" id="s4"><span>Lift out the bones, then strain the stock into another pot. Discard the vegetables and herbs.</span></label></li>
+    <li><label><input type="checkbox" id="s5"><span>When the bones are cool enough to handle, pick off the meat. Watch for small bones. Refrigerate the meat until the soup is ready for it.</span></label></li>
+  </ol>
+
+  <h2 id="noodles">2. Fresh egg noodles</h2>
+  <p class="lede">Make these while the stock simmers.</p>
+  <h3>Ingredients</h3>
+  <ul class="check">
+    <li><label><input type="checkbox" id="n-flour"><span>2 cups (250 g) all-purpose flour, plus more for rolling</span></label></li>
+    <li><label><input type="checkbox" id="n-eggs"><span>3 large eggs</span></label></li>
+    <li><label><input type="checkbox" id="n-salt"><span>½ tsp salt</span></label></li>
+  </ul>
+  <h3>Steps</h3>
+  <ol class="check">
+    <li><label><input type="checkbox" id="n1"><span>Mound the flour and salt, make a well, crack in the eggs, and stir with a fork, pulling in flour until a shaggy dough forms.</span></label></li>
+    <li><label><input type="checkbox" id="n2"><span>Knead about 8 minutes until smooth and firm. Add water a teaspoon at a time if it's crumbly, or flour if it's sticky.</span></label></li>
+    <li><label><input type="checkbox" id="n3"><span>Wrap and rest at room temperature for 30 minutes.</span></label></li>
+    <li><label><input type="checkbox" id="n4"><span>Cut in half. On a floured surface, roll each half to about 1/16 inch. Thinner is better because they swell.</span></label></li>
+    <li><label><input type="checkbox" id="n5"><span>Flour the sheet, fold it loosely, and cut ¼-inch strips. Shake them out, toss with flour, and leave on a floured tray. Refrigerate if it will be more than an hour.</span></label></li>
+  </ol>
+
+  <h2 id="soup">3. Soup</h2>
+  <h3>Ingredients</h3>
+  <ul class="check">
+    <li><label><input type="checkbox" id="p-butter"><span>2 tbsp butter</span></label></li>
+    <li><label><input type="checkbox" id="p-onion"><span>1 onion, diced</span></label></li>
+    <li><label><input type="checkbox" id="p-carrot"><span>3 carrots, sliced into coins</span></label></li>
+    <li><label><input type="checkbox" id="p-celery"><span>3 celery ribs, sliced</span></label></li>
+    <li><label><input type="checkbox" id="p-garlic"><span>2 garlic cloves, minced</span></label></li>
+    <li><label><input type="checkbox" id="p-stock"><span>10 cups of your stock</span></label></li>
+    <li><label><input type="checkbox" id="p-thyme"><span>1 tsp chopped fresh thyme (or ½ tsp dried)</span></label></li>
+    <li><label><input type="checkbox" id="p-sage"><span>2 tsp chopped fresh sage (or ½ tsp dried)</span></label></li>
+    <li><label><input type="checkbox" id="p-rosemary"><span>½ tsp chopped fresh rosemary (or ¼ tsp dried)</span></label></li>
+    <li><label><input type="checkbox" id="p-bay"><span>1 bay leaf</span></label></li>
+    <li><label><input type="checkbox" id="p-season"><span>Salt and black pepper</span></label></li>
+    <li><label><input type="checkbox" id="p-turkey"><span>3–4 cups turkey, chopped (add cooked turkey or chicken if the carcass was fairly bare)</span></label></li>
+    <li><label><input type="checkbox" id="p-parsley"><span>¼ cup chopped parsley</span></label></li>
+  </ul>
+  <h3>Steps</h3>
+  <ol class="check">
+    <li><label><input type="checkbox" id="p1"><span>Melt the butter and cook the onion, carrots and celery with a pinch of salt for 6–8 minutes. Add the garlic for the last minute.</span></label></li>
+    <li><label><input type="checkbox" id="p2"><span>Add the stock, thyme, sage, rosemary, bay leaf and 1 tsp salt. Simmer 15 minutes, until the carrots are nearly tender.</span></label></li>
+    <li><label><input type="checkbox" id="p3"><span>Shake excess flour off the noodles, add them, and simmer 3–5 minutes until tender with a little chew.</span></label></li>
+    <li><label><input type="checkbox" id="p4"><span>Stir in the turkey and heat until steaming hot throughout. Remove the bay leaf.</span></label></li>
+    <li><label><input type="checkbox" id="p5"><span>Stir in the parsley and season with salt and pepper to taste.</span></label></li>
+  </ol>
+  <div class="callout tip"><b>Planning on leftovers?</b> Boil the noodles separately in salted water and add them to each bowl, so they don't soak up the broth.</div>
+
+  <h2 id="storage">Storage</h2>
+  <ul>
+    <li>Refrigerate within 2 hours of cooking, in shallow containers so it cools quickly. The same goes for stock you're saving.</li>
+    <li>Eat within 3–4 days.</li>
+    <li>Freeze soup or extra stock without the noodles.</li>
+  </ul>
+</main>
+<script>
+(function(){
+  var KEY = 'turkey-noodle-soup-checks';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.check input'));
+  var progress = document.getElementById('progress');
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  function update(){
+    var n = boxes.filter(function(b){ return b.checked; }).length;
+    progress.textContent = n + ' of ' + boxes.length + ' checked';
+  }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  boxes.forEach(function(b){
+    b.checked = !!state[b.id];
+    b.addEventListener('change', function(){ state[b.id] = b.checked; save(); update(); });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    state = {};
+    boxes.forEach(function(b){ b.checked = false; });
+    save(); update();
+  });
+  document.getElementById('print').addEventListener('click', function(){ window.print(); });
+  update();
+})();
+</script>
+</body>
+</html>

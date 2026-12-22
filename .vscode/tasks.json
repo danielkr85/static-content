@@ -81,7 +81,7 @@
       "id": "category",
       "type": "pickString",
       "description": "Category (folder). For a new one, add it here and in site.config.json.",
-      "options": ["build-plans", "guides", "blog"],
+      "options": ["build-plans", "guides", "recipes", "blog"],
       "default": "guides"
     },
     {

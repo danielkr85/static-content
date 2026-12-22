@@ -13,10 +13,15 @@
       "icon": "🧭",
       "order": 2
     },
+    "recipes": {
+      "label": "Recipes",
+      "icon": "🍲",
+      "order": 3
+    },
     "blog": {
       "label": "Blog",
       "icon": "✍️",
-      "order": 3
+      "order": 4
     }
   }
 }
